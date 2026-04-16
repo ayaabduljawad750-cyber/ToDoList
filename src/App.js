@@ -1,24 +1,30 @@
-import logo from './logo.svg';
-import './App.css';
+import ToDoList from "./components/ToDoList";
+import "./App.css";
+import { createTheme, ThemeProvider } from "@mui/material/styles";
+import SnackbarProvider from "./contexts/SnackbarContext";
+import TodosProvider from "./contexts/todosContext";
+const theme = createTheme({
+  typography: {
+    fontFamily: ["myFont"],
+  },
+  palette: {
+    primary: {
+      main: "#e65100",
+    },
+  },
+});
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <ThemeProvider theme={theme}>
+      <SnackbarProvider>
+        <div className="App">
+          <TodosProvider>
+          <ToDoList />
+          </TodosProvider>
+        </div>
+      </SnackbarProvider>
+    </ThemeProvider>
   );
 }
 

@@ -1,38 +1,83 @@
+/* Custom Font */
+
+@font-face {
+  font-family: Julius;
+  src: url("/public/Fonts/JuliusSansOne-Regular.ttf");
+}
+@font-face {
+  font-family: HARNGTON;
+  src: url("/public/Fonts/HARNGTON.TTF");
+}
+@font-face {
+  font-family: myFont;
+  src: url("/public/Fonts/UbuntuMono-Bold.ttf");
+  font-weight: 300;
+}
+@font-face {
+  font-family: myFont;
+  src: url("/public/Fonts/UbuntuMono-Regular.ttf");
+  font-weight: bold;
+}
+@font-face {
+  font-family: myFont;
+  src: url("/public/Fonts/UbuntuMono-Italic.ttf");
+  font-weight: normal;
+}
+
 .App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+  height: 100vh;
   display: flex;
-  flex-direction: column;
-  align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  align-items: center;
 }
 
-.App-link {
-  color: #61dafb;
+.todoCard{
+  min-width: 275px !important;
+  background-color: #283593 !important;
+  color: white !important;
+  margin-top: 5px !important;
+  margin-bottom: 10px !important;
+  transition: all 0.2s !important;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.todoCard:hover{
+padding-bottom: 20px;
+padding-top: 20px;
+box-shadow: 0px 7px 7px rgb(0,0,0,0.4);
+}
+
+.iconButtons{
+  transition: all 0.2s !important;
+}
+
+.iconButtons:hover{
+  box-shadow: 0px 7px 7px rgb(0,0,0,0.4);
+}
+
+.iconButtonCheck:hover{
+background-color: #8bc34a !important;
+color: white !important;
+}
+
+.iconButtonEdit:hover{
+background-color: #1769aa !important;
+color: white !important;
+}
+
+.iconButtonDelete:hover{
+background-color: #b23c17 !important;
+color: white !important;
+}
+
+@media only screen and (max-width: 520px) {
+  .todoGrid{
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
   }
-  to {
-    transform: rotate(360deg);
+  .todoGrid > *{
+    width: 100% !important;
   }
 }
