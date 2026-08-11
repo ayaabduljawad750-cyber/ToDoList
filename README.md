@@ -1,70 +1,86 @@
-# Getting Started with Create React App
+# ToDoList
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A clean and simple task management app built with React and Material UI. Add, edit, complete, and delete tasks — your data is saved automatically in the browser and survives page refreshes.
 
-## Available Scripts
+## Features
 
-In the project directory, you can run:
+- **Add tasks** — type a title and press **Add**.
+- **Edit tasks** — change the title and details from a dialog.
+- **Mark as complete** — toggle the checkmark; completed tasks get a strikethrough.
+- **Delete tasks** — with a confirmation dialog to prevent mistakes.
+- **Filter tasks** — show **All**, **I did it** (completed), or **I did not it** (pending) using toggle buttons.
+- **Automatic persistence** — tasks are saved to `localStorage` and restored on load.
+- **Snackbar feedback** — a toast notification confirms every add, edit, delete, and completion action.
 
-### `npm start`
+## Tech Stack
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- [React](https://reactjs.org/) 19 — bootstrapped with [Create React App](https://github.com/facebook/create-react-app)
+- [Material UI (MUI)](https://mui.com/) v7 + Emotion for components and theming
+- Context API + `useReducer` for state management
+- [uuid](https://www.npmjs.com/package/uuid) for unique task IDs
+- `localStorage` for data persistence
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Getting Started
 
-### `npm test`
+### Prerequisites
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- [Node.js](https://nodejs.org/) (npm comes with it)
 
-### `npm run build`
+### Installation
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+# 1. Install dependencies
+npm install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Run the app
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+# 2. Start the development server
+npm start
+```
 
-### `npm run eject`
+Open [http://localhost:3000](http://localhost:3000) to view it in your browser. The page reloads when you make changes.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Other scripts
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+| Command         | Description                                             |
+| --------------- | ------------------------------------------------------- |
+| `npm test`      | Launches the test runner in interactive watch mode.     |
+| `npm run build` | Builds the app for production into the `build` folder.  |
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## Usage
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+1. **Add a task** — type a title in the input field and click **Add**. The button stays disabled until you type something.
+2. **Complete a task** — click the green checkmark on a task. It gets a strikethrough and moves to the "I did it" group.
+3. **Filter tasks** — use the toggle buttons above the list to view **All**, **I did it**, or **I did not it**.
+4. **Edit a task** — click the blue pencil icon, update the title/details in the dialog, then click **Edit**.
+5. **Delete a task** — click the trash icon and confirm in the dialog.
+6. **Persistence** — everything you do is stored in `localStorage`, so your tasks are still there when you close and reopen the app.
 
-## Learn More
+## How It Works
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+The app uses React's **Context API** with a `useReducer` pattern to manage all task state:
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+```
+App
+└── ThemeProvider            ← MUI theme (primary color #e65100)
+    └── SnackbarProvider     ← toast notifications
+        └── TodosProvider    ← task state (useReducer)
+            └── ToDoList
+                ├── DialogDelete  ── confirm delete
+                ├── DialogUpdate  ── edit title/details
+                └── ToDo          ── individual task card
+```
 
-### Code Splitting
+### State flow
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- `TodosProvider` (in `src/contexts/todosContext.js`) wraps the app and exposes `{ todos, dispatch }`.
+- All changes go through `dispatch`, handled by `TodosReducer` in `src/reducers/TodosReducer.js`.
+- Reducer actions:
+  - `getTodos` — loads tasks from `localStorage` on first render.
+  - `Add` — creates a task with a `uuid`, appends it, and saves.
+  - `Update` — replaces the title/details of an existing task and saves.
+  - `Delete` — removes a task and saves.
+  - `StateComplete` — toggles the `isCompleted` flag (which controls the strikethrough) and saves.
+- Every mutation writes the latest state to `localStorage` under the key `Todos`, so the list persists between sessions.
